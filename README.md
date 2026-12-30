@@ -36,6 +36,19 @@ docker run -p 3000:3000 gridpulse
 
 Health check: `GET /api/health`
 
+## Testing
+
+```bash
+pnpm test
+pnpm check
+```
+
+## Project structure
+
+- `client/` React app
+- `server/` Express server
+- `shared/` shared constants
+
 ## License
 
 Copyright (c) 2026 DEBABRATA. All rights reserved.
