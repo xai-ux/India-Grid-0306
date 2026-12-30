@@ -110,6 +110,7 @@ export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders:
       <h2>Live 3D grid</h2>
       <div ref={host} style={{ height: 340, touchAction: "pan-y" }} />
       <p aria-live="polite">{hover}</p>
+      <button className="outline-action compact-action" onClick={() => void host.current?.requestFullscreen?.()}>Full screen</button>
       <button className="outline-action compact-action" onClick={() => { spin.current = !spin.current; setSpinning(spin.current); }}>
         {spinning ? "Pause animation" : "Play animation"}
       </button>
