@@ -42,6 +42,10 @@ async function startServer() {
 
   const port = process.env.PORT || 3000;
 
+  process.on("SIGTERM", () => {
+    server.close(() => process.exit(0));
+  });
+
   server.listen(port, () => {
     console.log(`Server running on http://localhost:${port}/`);
   });
