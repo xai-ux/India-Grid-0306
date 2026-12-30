@@ -84,7 +84,11 @@ export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders:
     });
     resize.observe(el);
     let time = 0;
+    let visible = true;
+    const watcher = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    watcher.observe(el);
     renderer.setAnimationLoop(() => {
+      if (!visible) return;
       if (spin.current) {
         time += 0.004;
         world.rotation.y += 0.002;
@@ -97,6 +101,7 @@ export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders:
     return () => {
       renderer.setAnimationLoop(null);
       resize.disconnect();
+      watcher.disconnect();
       scene.traverse((o) => {
         const mesh = o as THREE.Mesh;
         mesh.geometry?.dispose();
