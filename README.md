@@ -29,4 +29,4 @@ pnpm start    # serve the build
 
 ## License
 
-MIT
+Copyright (c) 2026 DEBABRATA. All rights reserved.
