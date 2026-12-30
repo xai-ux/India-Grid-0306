@@ -374,6 +374,10 @@ function App() {
   const filteredFeeders = region.feeders.filter((item) => `${item.name} ${item.id} ${item.substation}`.toLowerCase().includes(searchText.toLowerCase()));
 
   useEffect(() => {
+    document.title = `${page[0].toUpperCase()}${page.slice(1)} · ${regionName} · GridPulse`;
+  }, [page, regionName]);
+
+  useEffect(() => {
     if (!isLive) return;
     const timer = window.setInterval(() => {
       setTick((current) => current + 1);
