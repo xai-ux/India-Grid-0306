@@ -314,12 +314,22 @@ function App() {
     const initialHash = window.location.hash.slice(1) as PageKey;
     return navItems.some((item) => item.key === initialHash) ? initialHash : "overview";
   });
-  const [regionName, setRegionName] = useState("Karnataka");
+  const [regionName, setRegionName] = useState(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("region");
+    return regions.some((item) => item.name === fromUrl) ? fromUrl! : "Karnataka";
+  });
   const [range, setRange] = useState<RangeKey>("24h");
   const [isLive, setIsLive] = useState(true);
   const [tick, setTick] = useState(0);
   const [lastUpdated, setLastUpdated] = useState(() => new Date());
-  const [acknowledged, setAcknowledged] = useState<string[]>([]);
+  const [acknowledged, setAcknowledged] = useState<string[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("gridpulse:ack") ?? "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  });
   const [queuedActions, setQueuedActions] = useState<string[]>([]);
   const [selectedFeeder, setSelectedFeeder] = useState<Feeder | null>(null);
   const [searchText, setSearchText] = useState("");
@@ -426,6 +436,33 @@ function App() {
   };
 
   const pageInfo = pageMeta[page];
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("gridpulse:ack", JSON.stringify(acknowledged));
+    } catch {
+      // Storage can be unavailable; acknowledgements then last for this visit only.
+    }
+  }, [acknowledged]);
+
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("region", regionName);
+    window.history.replaceState(window.history.state, "", url);
+  }, [regionName, page]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (event.ctrlKey || event.metaKey || event.altKey || target.closest("input, select, textarea")) return;
+      const item = navItems[Number(event.key) - 1];
+      if (item) openPage(item.key);
+      else if (event.key.toLowerCase() === "r") refresh();
+      else if (event.key.toLowerCase() === "l") setIsLive((live) => !live);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <div className="app-shell">
