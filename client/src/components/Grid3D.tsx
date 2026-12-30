@@ -6,6 +6,7 @@ const colors = { Stable: 0x4fae7c, Watch: 0xe6a93a, Critical: 0xd9534f };
 
 export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders: T[]; onSelect: (feeder: T) => void }) {
   const host = useRef<HTMLDivElement>(null);
+  const reset = useRef(() => {});
   const select = useRef(onSelect);
   select.current = onSelect;
   const spin = useRef(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -30,6 +31,7 @@ export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders:
     scene.add(new THREE.HemisphereLight(0xffffff, 0x334433, 2.5));
     const world = new THREE.Group();
     scene.add(world);
+    reset.current = () => { world.rotation.y = 0; };
     world.add(new THREE.GridHelper(12, 12, 0x8aa596, 0xc5d3ca));
     const hub = new THREE.Mesh(new THREE.OctahedronGeometry(0.8), new THREE.MeshStandardMaterial({ color: 0x2f6f55, flatShading: true }));
     hub.position.y = 1.2;
@@ -111,6 +113,7 @@ export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders:
       <div ref={host} style={{ height: 340, touchAction: "pan-y" }} />
       <p aria-live="polite">{hover}</p>
       <button className="outline-action compact-action" onClick={() => void host.current?.requestFullscreen?.()}>Full screen</button>
+      <button className="outline-action compact-action" onClick={() => reset.current()}>Reset view</button>
       <button className="outline-action compact-action" onClick={() => { spin.current = !spin.current; setSpinning(spin.current); }}>
         {spinning ? "Pause animation" : "Play animation"}
       </button>
