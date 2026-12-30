@@ -1,0 +1,15 @@
+{
+  "name": "GridPulse",
+  "short_name": "GridPulse",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#2f6f55",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
