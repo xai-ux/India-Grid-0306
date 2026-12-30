@@ -27,6 +27,15 @@ pnpm build    # production build
 pnpm start    # serve the build
 ```
 
+## Deployment
+
+```bash
+docker build -t gridpulse .
+docker run -p 3000:3000 gridpulse
+```
+
+Health check: `GET /api/health`
+
 ## License
 
 Copyright (c) 2026 DEBABRATA. All rights reserved.
