@@ -616,7 +616,7 @@ function App() {
 
           {page === "feeders" && (
             <>
-            <Suspense fallback={<p>Loading 3D view…</p>}><Grid3D feeders={region.feeders} onSelect={setSelectedFeeder} /></Suspense>
+            <Suspense fallback={<p>Loading 3D view…</p>}><Grid3D feeders={region.feeders} onSelect={(feeder) => setSelectedFeeder(feeder as Feeder)} /></Suspense>
             <div className="feeder-page-grid">
               <section className="panel full-feeder-panel">
                 <div className="panel-heading table-heading feeder-page-heading"><div><div className="panel-kicker">{region.remc.toUpperCase()}  ·  4 DEMO FEEDERS</div><h2>Feeder-level health</h2><p className="panel-subtitle">Forecast deviation is shown against the synthetic day-ahead schedule.</p></div><div className="table-actions"><label className="search-box"><Search size={15} /><input aria-label="Search feeders" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Search feeders" />{searchText && <button onClick={() => setSearchText("")} aria-label="Clear search"><X size={14} /></button>}</label><button className="outline-action compact-action" onClick={exportCsv}><Download size={14} /> Export CSV</button></div></div>
