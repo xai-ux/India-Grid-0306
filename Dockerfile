@@ -8,4 +8,5 @@ COPY . .
 RUN pnpm build
 ENV NODE_ENV=production
 EXPOSE 3000
+HEALTHCHECK CMD wget -qO- http://localhost:3000/api/health || exit 1
 CMD ["node", "dist/index.js"]
