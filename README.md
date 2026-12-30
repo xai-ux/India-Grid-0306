@@ -52,3 +52,10 @@ pnpm check
 ## License
 
 Copyright (c) 2026 DEBABRATA. All rights reserved.
+
+## Analytics tools
+
+Standalone tools for synthetic data, separate from the web app.
+
+- C++ engine: see `engine/README.md`
+- Python backtests: `python -m analytics` (tests: `python -m unittest discover tests`)
