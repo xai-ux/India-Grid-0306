@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   Activity,
@@ -46,6 +46,8 @@ import {
 } from "recharts";
 import { toast } from "sonner";
 import NeighborhoodPlanner, { type NeighborhoodProfile } from "../components/NeighborhoodPlanner";
+
+const Grid3D = lazy(() => import("../components/Grid3D"));
 
 type PageKey = "overview" | "forecasts" | "feeders" | "alerts" | "programs";
 type RangeKey = "24h" | "48h" | "7d";
@@ -613,6 +615,8 @@ function App() {
           )}
 
           {page === "feeders" && (
+            <>
+            <Suspense fallback={<p>Loading 3D view…</p>}><Grid3D feeders={region.feeders} onSelect={setSelectedFeeder} /></Suspense>
             <div className="feeder-page-grid">
               <section className="panel full-feeder-panel">
                 <div className="panel-heading table-heading feeder-page-heading"><div><div className="panel-kicker">{region.remc.toUpperCase()}  ·  4 DEMO FEEDERS</div><h2>Feeder-level health</h2><p className="panel-subtitle">Forecast deviation is shown against the synthetic day-ahead schedule.</p></div><div className="table-actions"><label className="search-box"><Search size={15} /><input aria-label="Search feeders" value={searchText} onChange={(event) => setSearchText(event.target.value)} placeholder="Search feeders" />{searchText && <button onClick={() => setSearchText("")} aria-label="Clear search"><X size={14} /></button>}</label><button className="outline-action compact-action" onClick={exportCsv}><Download size={14} /> Export CSV</button></div></div>
@@ -626,6 +630,7 @@ function App() {
                 <section className="panel network-note"><div className="network-note-icon"><GitBranch size={18} /></div><div className="panel-kicker">WHY FEEDER-SCALE?</div><h2>Act where the stress appears.</h2><p>Regional averages can hide a local bottleneck. GridPulse groups forecast deviation and renewable share at feeder level, so an operator can focus a response neighbourhood by neighbourhood.</p><div className="note-callout"><ShieldCheck size={16} /><span>DSM framing: watch forecast-versus-schedule deviation, then validate against applicable CERC rules and live telemetry.</span></div></section>
               )}
             </div>
+            </>
           )}
 
           {page === "alerts" && (
