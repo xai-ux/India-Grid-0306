@@ -28,6 +28,7 @@ async function startServer() {
     res.json({ status: "ok", uptime: process.uptime() });
   });
 
+  app.use("/assets", express.static(path.join(staticPath, "assets"), { immutable: true, maxAge: "1y" }));
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes
