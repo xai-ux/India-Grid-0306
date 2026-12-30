@@ -1,0 +1,32 @@
+# GridPulse
+
+A dashboard for exploring renewable forecasting, feeder health, grid alerts and neighbourhood flexibility programmes across Indian regions.
+
+> **Demo data:** all readings and forecasts are synthetic. Do not use them for real grid operations.
+
+## Features
+
+- Overview, forecasts, feeders, alerts and programmes views
+- Feeder search and CSV export
+- Neighbourhood battery and demand-response planner
+- Shareable region links (`?region=Karnataka`)
+- Alert acknowledgements saved in your browser
+- Shortcuts: `1`–`5` switch views, `R` refreshes, `L` pauses or resumes live updates
+
+## Tech stack
+
+React, TypeScript, Vite, Recharts and Express.
+
+## Getting started
+
+```bash
+pnpm install
+pnpm dev      # development server
+pnpm check    # type check
+pnpm build    # production build
+pnpm start    # serve the build
+```
+
+## License
+
+MIT
