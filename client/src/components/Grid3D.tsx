@@ -116,6 +116,7 @@ export default function Grid3D<T extends Node>({ feeders, onSelect }: { feeders:
     <section className="panel" style={{ padding: 16, marginBottom: 16 }}>
       <h2>Live 3D grid</h2>
       <div ref={host} style={{ height: 340, touchAction: "pan-y" }} />
+      <p><span style={{ color: "#4fae7c" }}>●</span> Stable <span style={{ color: "#e6a93a" }}>●</span> Watch <span style={{ color: "#d9534f" }}>●</span> Critical</p>
       <p aria-live="polite">{hover}</p>
       <button className="outline-action compact-action" onClick={() => void host.current?.requestFullscreen?.()}>Full screen</button>
       <button className="outline-action compact-action" onClick={() => reset.current()}>Reset view</button>
