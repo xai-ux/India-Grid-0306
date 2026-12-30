@@ -462,6 +462,11 @@ function App() {
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
       if (event.ctrlKey || event.metaKey || event.altKey || target.closest("input, select, textarea")) return;
+      if (event.key === "/") {
+        event.preventDefault();
+        document.querySelector<HTMLInputElement>('[aria-label="Search feeders"]')?.focus();
+        return;
+      }
       const item = navItems[Number(event.key) - 1];
       if (item) openPage(item.key);
       else if (event.key.toLowerCase() === "r") refresh();
